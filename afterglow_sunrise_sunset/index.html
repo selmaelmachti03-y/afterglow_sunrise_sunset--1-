@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sunrise and sunset times with a cloud-based color potential estimate.">
+<title>Afterglow — Sunrise & Sunset Forecast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/style.css"></head>
+<body><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar"><a class="brand" href="#"><span class="brand-icon">◒</span> afterglow<span class="brand-dot">.</span></a><div class="top-note"><span class="live-dot"></span> SKY CONDITIONS, EXPLAINED</div></header>
+<main class="shell">
+<section class="hero"><div class="eyebrow">A LITTLE CLOSER TO THE SKY</div><h1>Chase the light.<br><span>Know when to look up.</span></h1>
+<p class="intro">Find sunrise and sunset times, explore the forecast, and discover whether the sky might put on a colorful show.</p>
+<form id="searchForm" class="searchbar"><span class="search-symbol">⌕</span><input id="locationInput" placeholder="Search a city — e.g. Marrakech" autocomplete="off" required><button class="search-button" type="submit">Explore sky <span>→</span></button></form>
+<button id="locateButton" class="location-button" type="button">◎ Use my current location</button><p id="status" class="status" aria-live="polite">Search for a city to see its sky forecast.</p></section>
+<section id="results" class="results hidden">
+<div class="place-heading"><div><div class="eyebrow">YOUR SKY REPORT</div><h2 id="placeName">—</h2><p id="placeMeta">—</p></div><div class="date-pill" id="todayLabel">TODAY</div></div>
+<div class="event-grid">
+<article class="event-card sunrise-card"><div class="event-top"><span class="event-symbol">↗</span><span class="event-tag">MORNING LIGHT</span></div><div class="event-label">Sunrise</div><div class="event-time" id="sunriseTime">--:--</div><div class="event-sub" id="sunriseSub">Local time</div><div class="event-score-row"><span>Color potential</span><strong id="sunriseScore">—</strong></div><div class="meter"><span id="sunriseMeter"></span></div><p class="event-verdict" id="sunriseVerdict"></p></article>
+<article class="event-card sunset-card"><div class="event-top"><span class="event-symbol">↘</span><span class="event-tag">EVENING LIGHT</span></div><div class="event-label">Sunset</div><div class="event-time" id="sunsetTime">--:--</div><div class="event-sub" id="sunsetSub">Local time</div><div class="event-score-row"><span>Color potential</span><strong id="sunsetScore">—</strong></div><div class="meter"><span id="sunsetMeter"></span></div><p class="event-verdict" id="sunsetVerdict"></p></article></div>
+<div class="section-title"><div><div class="eyebrow">WHAT THE SKY IS DOING</div><h3>Atmosphere check</h3></div><span class="tiny-note">Forecast near golden hour</span></div>
+<div class="conditions-grid">
+<div class="condition"><span class="condition-icon">☁</span><span class="condition-label">Total cloud cover</span><strong id="cloudValue">—</strong><small id="cloudHint">—</small></div>
+<div class="condition"><span class="condition-icon">◌</span><span class="condition-label">Mid & high clouds</span><strong id="highCloudValue">—</strong><small>Can catch warm light</small></div>
+<div class="condition"><span class="condition-icon">☂</span><span class="condition-label">Rain chance</span><strong id="rainValue">—</strong><small>During the light window</small></div>
+<div class="condition"><span class="condition-icon">◉</span><span class="condition-label">Visibility</span><strong id="visibilityValue">—</strong><small>Clearer air can help</small></div></div>
+<div class="explain-card"><div class="explain-icon">✦</div><div><h3>How to read this prediction</h3><p id="explanation">—</p><p class="disclaimer">This is an experimental estimate based on forecast data, not a guarantee of visible colors. Local haze, dust, terrain, and fast-changing clouds can change the view.</p></div></div>
+<div class="footer-note">Forecast data: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · Times are local to the selected location.</div>
+</section>
+<section class="how-it-works"><div class="eyebrow">THE SCIENCE, SIMPLY</div><h3>What makes a beautiful sky?</h3><div class="science-grid">
+<div><b>01 / Some clouds</b><p>Scattered or broken mid/high clouds can reflect warm light. A completely overcast sky may hide the colors.</p></div>
+<div><b>02 / Clear horizon</b><p>Open views toward the east for sunrise and west for sunset make it easier to see the show.</p></div>
+<div><b>03 / The right air</b><p>Haze, dust, humidity, and visibility affect colors. Forecasts cannot fully capture local atmospheric effects.</p></div></div></section></main>
+<footer><span>afterglow<span class="brand-dot">.</span></span><span>Made for people who pause for the sky.</span></footer><script src="static/app.js"></script></body></html>
